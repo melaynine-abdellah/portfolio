@@ -86,16 +86,4 @@ export const projects: Project[] = [
     address: "localhost:8088",
     media: withVideo("bankdash", ["01-dashboard.jpg", "02-accounts.jpg", "03-operations.jpg", "04-transfer.jpg", "05-new-account.jpg"], "BankDash"),
   },
-  {
-    slug: "do-it",
-    name: "do-it",
-    year: "2025",
-    kind: "macOS app",
-    platform: "desktop",
-    accent: "#6b7cff",
-    description: "Tasks on a Kanban board, a Pomodoro timer and a menu bar companion — a native macOS app.",
-    stack: ["SwiftUI", "SwiftData"],
-    visibility: "private",
-    media: [],
-  },
 ];

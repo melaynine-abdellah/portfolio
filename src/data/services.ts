@@ -129,7 +129,6 @@ export const services: Service[] = [
     entries: [
       { title: "Absat", meta: "2026 · Graduation project for Al Akhbar", text: "A role-based media production platform with a canvas editor, templates, a media library and an AI assistant for writing, transcription and translation.", tags: ["Next.js", "Django REST", "MySQL", "JWT"] },
       { title: "Aoun", meta: "2025 · Web + mobile", text: "A marketplace connecting people with local craftsmen.", tags: ["Spring Boot", "React", "React Native", "MySQL"] },
-      { title: "do-it", meta: "2025 · macOS app", text: "Tasks with a Kanban board, a Pomodoro timer and a menu bar companion.", tags: ["SwiftUI", "SwiftData"] },
     ],
     tools: ["TypeScript", "React", "Next.js", "Tailwind", "Python", "Django / DRF", "Java", "Spring Boot", "MySQL", "REST", "JWT / RBAC", "Figma"],
     links: [{ label: "GITHUB", href: "https://github.com/melaynine-abdellah" }],
