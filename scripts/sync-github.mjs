@@ -25,6 +25,11 @@ const ACCOUNT = "melaynine-abdellah";
 const EXCLUDE = new Set([ACCOUNT, "sentiment", "sentiment-analyzer"].map((s) => s.toLowerCase()));
 /** Forks are skipped unless listed here. */
 const INCLUDE_FORKS = new Set([].map((s) => s.toLowerCase()));
+/**
+ * Repos on other accounts (the old Mel-Design-rim one) to read as well, as "owner/name".
+ * They are only linked to a project of src/data/projects.ts that names them in its `github` field.
+ */
+const EXTRA_REPOS = ["Mel-Design-rim/aoun_dev"];
 /** How many languages to keep per repo, largest first. */
 const MAX_LANGS = 4;
 
@@ -124,11 +129,17 @@ async function main() {
     .filter((r) => !r.fork || INCLUDE_FORKS.has(r.name.toLowerCase()))
     .sort((a, b) => Date.parse(b.pushed_at) - Date.parse(a.pushed_at));
 
+  for (const full of EXTRA_REPOS) {
+    const r = await gh(`/repos/${full}`).catch((e) => console.warn(`  skipped ${full}: ${e.message}`));
+    if (r) repos.push(r);
+  }
+
   const out = [];
   for (const r of repos) {
     const isPublic = !r.private;
     const entry = {
       name: r.name,
+      fullName: r.full_name,
       description: r.description ?? undefined,
       tech: await tech(r),
       visibility: isPublic ? "public" : "private",
@@ -137,7 +148,7 @@ async function main() {
     if (isPublic) {
       entry.url = r.html_url;
       const img = await findImage(r).catch(() => undefined);
-      const saved = img && (await saveImage(img, r.name.toLowerCase()).catch(() => undefined));
+      const saved = img && (await saveImage(img, r.name.toLowerCase().replace(/_/g, "-")).catch(() => undefined));
       if (saved) entry.image = saved;
     }
     out.push(entry);

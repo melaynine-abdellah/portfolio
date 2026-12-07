@@ -1,9 +1,10 @@
 {
   "account": "melaynine-abdellah",
-  "updatedAt": "2026-12-07T11:59:21.201Z",
+  "updatedAt": "2026-12-07T16:14:39.012Z",
   "repos": [
     {
       "name": "Mel-homelab",
+      "fullName": "melaynine-abdellah/Mel-homelab",
       "description": "mel: a 24/7 home cloud on a desktop PC (Proxmox, LXC, Coolify, Tailscale, Lezrag)",
       "tech": [
         "Kotlin",
@@ -15,6 +16,19 @@
       "year": "2026",
       "url": "https://github.com/melaynine-abdellah/Mel-homelab",
       "image": "/projects/mel-homelab/github-cover.gif"
+    },
+    {
+      "name": "aoun_dev",
+      "fullName": "Mel-Design-rim/aoun_dev",
+      "tech": [
+        "Dart",
+        "C++",
+        "CMake",
+        "Swift"
+      ],
+      "visibility": "public",
+      "year": "2025",
+      "url": "https://github.com/Mel-Design-rim/aoun_dev"
     }
   ]
 }

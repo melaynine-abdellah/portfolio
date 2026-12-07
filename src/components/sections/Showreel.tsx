@@ -9,6 +9,9 @@ import { ticker } from "@/data/content";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
+const PHONE_Q = "(max-width: 767.98px), (pointer: coarse)";
+const PHONE = () => window.matchMedia(PHONE_Q).matches;
+
 export default function Showreel() {
   const root = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
@@ -28,7 +31,9 @@ export default function Showreel() {
     const v = video.current;
     if (!v) return;
     const px = window.innerWidth * Math.min(window.devicePixelRatio || 1, 2);
-    v.src = px > 2000 ? "/video/showreel-scrub-1440.mp4" : "/video/showreel-scrub-1080.mp4";
+    // Phones play a light 720p cut (5.7 MB) instead of seeking through the scrub cut with the scroll.
+    v.preload = PHONE() ? "metadata" : "auto";
+    v.src = PHONE() ? "/video/showreel-720.mp4" : px > 2000 ? "/video/showreel-scrub-1440.mp4" : "/video/showreel-scrub-1080.mp4";
     v.load();
   }, []);
 
@@ -36,7 +41,23 @@ export default function Showreel() {
     () => {
       const q = gsap.utils.selector(root);
       const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      // Phones: no pin and no scrub. The film simply plays, muted and looping, while it is on screen.
+      mm.add(PHONE_Q, () => {
+        const v = video.current!;
+        v.loop = true;
+        gsap.set(q(".sr-clip"), { clipPath: "inset(0%)" });
+        ScrollTrigger.create({
+          trigger: q(".sr-pin")[0],
+          start: "top bottom",
+          end: "bottom top",
+          onToggle: (self) => (self.isActive ? v.play().catch(() => {}) : v.pause()),
+        });
+        gsap.from(q(".sr-l, .sr-r"), {
+          y: 30, autoAlpha: 0, duration: 1, stagger: 0.1, ease: "power3.out",
+          scrollTrigger: { trigger: q(".sr-pin")[0], start: "top 60%" },
+        });
+      });
+      mm.add("(min-width: 768px) and (pointer: fine) and (prefers-reduced-motion: no-preference)", () => {
         const v = video.current!;
         // The film only moves with the scroll: the whole pinned stretch maps onto its running time.
         const film = { t: 0 };
@@ -50,10 +71,7 @@ export default function Showreel() {
         });
         tl.to(film, { t: 1, duration: 6, ease: "none", onUpdate: seek }, 0);
 
-        // On phones the film is shown whole (a 16:9 band across the screen), so the window opens from that band.
-        const phone = window.matchMedia("(max-width: 767.98px)").matches;
-        const from = phone ? "inset(36% 10% 36% 10% round 4px)" : "inset(30% 32% 30% 32% round 4px)";
-        tl.fromTo(q(".sr-clip"), { clipPath: from }, { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "power2.inOut", duration: 1 }, 0)
+        tl.fromTo(q(".sr-clip"), { clipPath: "inset(30% 32% 30% 32% round 4px)" }, { clipPath: "inset(0% 0% 0% 0% round 0px)", ease: "power2.inOut", duration: 1 }, 0)
           .fromTo(q(".sr-video"), { scale: 1.25 }, { scale: 1, ease: "power2.inOut", duration: 1 }, 0)
           .fromTo(q(".sr-l"), { xPercent: -40, autoAlpha: 0 }, { xPercent: 0, autoAlpha: 1, ease: "power3.out", duration: 0.4 }, 0.75)
           .fromTo(q(".sr-r"), { xPercent: 40, autoAlpha: 0 }, { xPercent: 0, autoAlpha: 1, ease: "power3.out", duration: 0.4 }, 0.8)
@@ -63,7 +81,7 @@ export default function Showreel() {
           .fromTo(q(".sr-s2"), { xPercent: -8 }, { xPercent: 8, ease: "none", duration: 1 }, 0);
       });
       // Without motion, the film simply plays on a loop.
-      mm.add("(prefers-reduced-motion: reduce)", () => {
+      mm.add("(min-width: 768px) and (pointer: fine) and (prefers-reduced-motion: reduce)", () => {
         const v = video.current!;
         v.loop = true;
         v.play().catch(() => {});
@@ -101,7 +119,7 @@ export default function Showreel() {
           <span className="sr-s2 sr-stroke">FIRST IDEA TO FINAL EXPORT.</span>
         </div>
         <div className="sr-clip absolute inset-0 bg-ink" style={{ clipPath: "inset(0)" }}>
-          <video ref={video} className="sr-video absolute inset-0 w-full h-full object-cover max-md:object-contain" muted playsInline preload="auto" aria-label="Showreel: clips from Al Akhbar programs" />
+          <video ref={video} className="sr-video absolute inset-0 w-full h-full object-cover max-md:object-contain" preload="none" muted playsInline aria-label="Showreel: clips from Al Akhbar programs" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20" aria-hidden="true" />
           <p className="sr-l absolute left-(--gutter) bottom-[10vh] m-0 font-display text-white text-[clamp(28px,3.4vw,64px)] leading-[0.95] -skew-x-9">
             EVERY FRAME

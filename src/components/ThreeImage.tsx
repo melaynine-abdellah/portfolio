@@ -149,6 +149,8 @@ export default function ThreeImage({ src, alt, className = "" }: { src: string; 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     // Only keep a WebGL context while the image is near the viewport.
+    // On touch screens there is no pointer to ripple: the plain image is lighter and looks the same.
+    if (window.matchMedia("(pointer: coarse)").matches) return;
     const io = new IntersectionObserver(([e]) => (e.isIntersecting ? start() : stop()), { rootMargin: "200px" });
     io.observe(el);
     return () => {

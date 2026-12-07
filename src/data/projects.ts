@@ -23,6 +23,8 @@ export type Project = {
   visibility: "public" | "private";
   url?: string;
   repo?: string;
+  /** "owner/name" of the GitHub repo, when its name differs from the slug or it lives on another account */
+  github?: string;
   /** Browser-frame address bar text */
   address?: string;
   media: Media[];
@@ -53,6 +55,7 @@ export const projects: Project[] = [
   {
     slug: "aoun",
     name: "Aoun",
+    github: "Mel-Design-rim/aoun_dev",
     year: "2025",
     kind: "Marketplace · Web + mobile",
     platform: "web+mobile",

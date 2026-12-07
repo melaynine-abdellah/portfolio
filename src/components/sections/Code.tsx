@@ -13,7 +13,7 @@ import github from "@/data/github.json";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-type SyncedRepo = { name: string; description?: string; tech?: string[]; visibility: "public" | "private"; url?: string; image?: string; year?: string };
+type SyncedRepo = { name: string; fullName?: string; description?: string; tech?: string[]; visibility: "public" | "private"; url?: string; image?: string; year?: string };
 
 /**
  * Manual entries carry the visuals; the daily GitHub sync adds links, visibility and any repo
@@ -21,12 +21,15 @@ type SyncedRepo = { name: string; description?: string; tech?: string[]; visibil
  */
 function mergeProjects(): Project[] {
   const synced = (github.repos as SyncedRepo[]) ?? [];
-  const byName = new Map(synced.map((r) => [r.name.toLowerCase(), r]));
+  const own = synced.filter((r) => !r.fullName || r.fullName.toLowerCase().startsWith(`${github.account.toLowerCase()}/`));
+  const byFull = new Map(synced.filter((r) => r.fullName).map((r) => [r.fullName!.toLowerCase(), r]));
+  const byName = new Map(own.map((r) => [r.name.toLowerCase(), r]));
   const merged = manual.map((p) => {
-    const r = byName.get(p.slug) ?? byName.get(p.name.toLowerCase());
+    const r = (p.github && byFull.get(p.github.toLowerCase())) || byName.get(p.slug) || byName.get(p.name.toLowerCase());
     if (!r) return p;
     byName.delete(r.name.toLowerCase());
-    return { ...p, visibility: r.visibility, repo: r.visibility === "public" ? r.url : undefined };
+    const media = p.media.length || !r.image ? p.media : [{ type: "image" as const, src: r.image, alt: p.name }];
+    return { ...p, media, visibility: r.visibility, repo: r.visibility === "public" ? r.url : undefined };
   });
   const extra: Project[] = [...byName.values()].map((r) => ({
     slug: r.name.toLowerCase(),

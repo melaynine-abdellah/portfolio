@@ -15,7 +15,9 @@ declare global {
 
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Phones keep the browser's own scroll: smoothing it on touch costs frames and feels heavy.
+    ScrollTrigger.config({ ignoreMobileResize: true });
+    if (window.matchMedia("(prefers-reduced-motion: reduce), (pointer: coarse)").matches) return;
     const lenis = new Lenis({ autoRaf: false, lerp: 0.1 });
     window.__lenis = lenis;
     if (document.documentElement.hasAttribute("data-loading")) lenis.stop();
