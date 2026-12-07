@@ -1,6 +1,6 @@
 {
   "account": "melaynine-abdellah",
-  "updatedAt": "2026-12-07T16:14:39.012Z",
+  "updatedAt": "2026-12-07T16:44:38.533Z",
   "repos": [
     {
       "name": "Mel-homelab",
@@ -18,17 +18,38 @@
       "image": "/projects/mel-homelab/github-cover.gif"
     },
     {
-      "name": "aoun_dev",
-      "fullName": "Mel-Design-rim/aoun_dev",
+      "name": "bankdash",
+      "fullName": "melaynine-abdellah/bankdash",
+      "description": "BankDash — a bank accounts dashboard: accounts, deposits, withdrawals, transfers and statistics (Spring Boot).",
+      "tech": [],
+      "visibility": "private",
+      "year": "2026"
+    },
+    {
+      "name": "aoun",
+      "fullName": "melaynine-abdellah/aoun",
+      "description": "Aoun — a charity app for following and supporting community initiatives (Flutter).",
       "tech": [
         "Dart",
         "C++",
         "CMake",
         "Swift"
       ],
-      "visibility": "public",
-      "year": "2025",
-      "url": "https://github.com/Mel-Design-rim/aoun_dev"
+      "visibility": "private",
+      "year": "2026"
+    },
+    {
+      "name": "absat",
+      "fullName": "melaynine-abdellah/absat",
+      "description": "Absat — a role-based media production platform: canvas editor, templates, video editing, transcription, translation, dubbing and AI shorts.",
+      "tech": [
+        "TypeScript",
+        "Python",
+        "CSS",
+        "JavaScript"
+      ],
+      "visibility": "private",
+      "year": "2026"
     }
   ]
 }

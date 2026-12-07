@@ -22,14 +22,14 @@ import { fileURLToPath } from "node:url";
 
 const ACCOUNT = "melaynine-abdellah";
 /** Repos never shown, by name (case-insensitive). */
-const EXCLUDE = new Set([ACCOUNT, "sentiment", "sentiment-analyzer"].map((s) => s.toLowerCase()));
+const EXCLUDE = new Set([ACCOUNT, "sentiment", "sentiment-analyzer", "my-projects"].map((s) => s.toLowerCase()));
 /** Forks are skipped unless listed here. */
 const INCLUDE_FORKS = new Set([].map((s) => s.toLowerCase()));
 /**
  * Repos on other accounts (the old Mel-Design-rim one) to read as well, as "owner/name".
  * They are only linked to a project of src/data/projects.ts that names them in its `github` field.
  */
-const EXTRA_REPOS = ["Mel-Design-rim/aoun_dev"];
+const EXTRA_REPOS = [];
 /** How many languages to keep per repo, largest first. */
 const MAX_LANGS = 4;
 
@@ -155,6 +155,11 @@ async function main() {
     console.log(`  ${isPublic ? "public " : "private"}  ${r.name}${entry.image ? "  (+cover)" : ""}`);
   }
 
+  // Without a token private repos are invisible: keep the ones a run with a token found before.
+  if (!token && existsSync(OUT)) {
+    const prev = JSON.parse(await readFile(OUT, "utf8"));
+    for (const r of prev.repos ?? []) if (r.visibility === "private" && !out.some((o) => o.name === r.name)) out.push(r);
+  }
   const data = { account: ACCOUNT, updatedAt: new Date().toISOString(), repos: out };
   await writeFile(OUT, JSON.stringify(data, null, 2) + "\n");
   console.log(`GitHub sync: ${out.length} repo(s) written to src/data/github.json${token ? "" : " (no token: public repos only)"}.`);
