@@ -1,0 +1,20 @@
+{
+  "account": "melaynine-abdellah",
+  "updatedAt": "2026-12-07T11:59:21.201Z",
+  "repos": [
+    {
+      "name": "Mel-homelab",
+      "description": "mel: a 24/7 home cloud on a desktop PC (Proxmox, LXC, Coolify, Tailscale, Lezrag)",
+      "tech": [
+        "Kotlin",
+        "Python",
+        "JavaScript",
+        "Jupyter Notebook"
+      ],
+      "visibility": "public",
+      "year": "2026",
+      "url": "https://github.com/melaynine-abdellah/Mel-homelab",
+      "image": "/projects/mel-homelab/github-cover.gif"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+@import "tailwindcss";
+
+@font-face { font-family: "Rockstar"; src: url("/fonts/rockstar-extrabold.otf") format("opentype"); font-weight: 800; font-display: block; }
+@font-face { font-family: "Neo Sans"; src: url("/fonts/neo-sans-std-regular.otf") format("opentype"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Neo Sans"; src: url("/fonts/neo-sans-std-medium.otf") format("opentype"); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Neo Sans"; src: url("/fonts/neo-sans-std-light-italic.otf") format("opentype"); font-weight: 300; font-style: italic; font-display: swap; }
+@font-face { font-family: "Neo Sans"; src: url("/fonts/neo-sans-std-italic.otf") format("opentype"); font-weight: 400; font-style: italic; font-display: swap; }
+
+@theme {
+  --font-display: "Rockstar", Impact, sans-serif;
+  --font-sans: "Neo Sans", system-ui, sans-serif;
+  --color-ink: #0b1114;
+  --color-ink-2: #141e23;
+  --color-ink-3: #1e2a30;
+  --color-paper: #efeeeb;
+  --color-gold: #c9a06a;
+  --color-gold-2: #c99c5f;
+  --color-mute: #7f7e7b;
+}
+
+:root {
+  /* Breathing room: side margins and vertical rhythm shared by every section */
+  --gutter: clamp(20px, 6vw, 120px);
+  --section-y: clamp(88px, 14vh, 180px);
+}
+
+html { background: var(--color-ink); }
+body { margin: 0; font-family: var(--font-sans); color: #121212; background: var(--color-paper); -webkit-font-smoothing: antialiased; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+html[data-loading] { overflow: hidden; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* 1920×1080 artboards from the design, scaled to the viewport width */
+.stage { position: relative; width: 100%; height: calc(1080px * var(--s, 1)); overflow: hidden; }
+.stage-inner { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform: scale(var(--s, 1)); transform-origin: 0 0; }
+
+.grid-bg { background: url("/img/grid.png") center/cover; }
+.ol { color: transparent; -webkit-text-stroke: 1.5px rgba(150,170,178,.55); white-space: nowrap; display: block; transform: skewX(-12deg); }
+.sr-stroke { color: transparent; -webkit-text-stroke: 1.2px rgba(11,17,20,.35); white-space: nowrap; display: block; transform: skewX(-9deg); }
+.ol-intro { -webkit-text-stroke: 1.5px rgba(170,186,192,.75); }
+.gold-text { background: linear-gradient(rgb(201,156,95) 0%, rgb(165,125,73) 45%, rgba(80,62,40,.15) 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.line-mask { display: block; overflow: hidden; padding: 0 .12em; margin: 0 -.12em; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
