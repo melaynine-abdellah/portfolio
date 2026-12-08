@@ -92,6 +92,11 @@ export default function ProjectModal({ project, index, total, onClose }: { proje
               </ul>
             </div>
             <div className="flex flex-wrap items-center gap-5 pt-2 text-[12px] tracking-[0.12em]">
+              {p.demo && (
+                <a href={p.demo.href} target="_blank" rel="noopener" className="bg-gold text-ink px-5 py-3 hover:bg-white transition-colors">
+                  {p.demo.label} ↗
+                </a>
+              )}
               {p.url && (
                 <a href={p.url} target="_blank" rel="noreferrer" className="bg-white text-ink px-5 py-3 hover:bg-gold transition-colors">
                   VISIT ↗

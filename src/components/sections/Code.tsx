@@ -8,7 +8,7 @@ import SplitText from "@/components/rb/SplitText";
 import SectionBar from "@/components/SectionBar";
 import ProjectModal from "@/components/ProjectModal";
 import { links } from "@/data/content";
-import { projects as manual, pinned, type Project } from "@/data/projects";
+import { projects as manual, pinned, demos, type Project } from "@/data/projects";
 import github from "@/data/github.json";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
@@ -44,7 +44,7 @@ function mergeProjects(): Project[] {
     repo: r.visibility === "public" ? r.url : undefined,
     media: r.image ? [{ type: "image", src: r.image, alt: r.name }] : [],
   }));
-  const all = [...merged, ...extra];
+  const all = [...merged, ...extra].map((p) => (demos[p.slug] ? { ...p, demo: demos[p.slug] } : p));
   const rank = (p: Project) => {
     const i = pinned.indexOf(p.slug);
     return i < 0 ? pinned.length : i;

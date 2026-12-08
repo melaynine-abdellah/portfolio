@@ -30,6 +30,8 @@ export type Project = {
   media: Media[];
   /** Phone-frame media, for web+mobile projects */
   mobileMedia?: Media[];
+  /** A landing page a visitor can try, served from public/demos/ */
+  demo?: { href: string; label: string };
 };
 
 const shots = (slug: string, files: string[], alt: string): Media[] =>
@@ -42,6 +44,11 @@ const withVideo = (slug: string, files: string[], alt: string): Media[] => [
 
 /** Shown first in the Code section, in this order (slug = repo name in lower case). The rest keep their order. */
 export const pinned = ["mel-homelab"];
+
+/** Try-it landing pages, by slug: static copies in public/demos/<name>/, built from each project's repo. */
+export const demos: Record<string, Project["demo"]> = {
+  "mel-homelab": { href: "/demos/lezrag/index.html", label: "TRY THE LEZRAG PAGE" },
+};
 
 export const projects: Project[] = [
   {
