@@ -48,6 +48,7 @@ export const pinned = ["mel-homelab"];
 /** Try-it landing pages, by slug: static copies in public/demos/<name>/, built from each project's repo. */
 export const demos: Record<string, Project["demo"]> = {
   "mel-homelab": { href: "/demos/lezrag/index.html", label: "TRY THE LEZRAG PAGE" },
+  absat: { href: "/demos/absat/index.html", label: "TRY ABSAT" },
 };
 
 export const projects: Project[] = [
