@@ -22,7 +22,7 @@ import { fileURLToPath } from "node:url";
 
 const ACCOUNT = "melaynine-abdellah";
 /** Repos never shown, by name (case-insensitive). */
-const EXCLUDE = new Set([ACCOUNT, "sentiment", "sentiment-analyzer", "my-projects"].map((s) => s.toLowerCase()));
+const EXCLUDE = new Set([ACCOUNT, "sentiment", "sentiment-analyzer", "my-projects", "absat-landing"].map((s) => s.toLowerCase()));
 /** Forks are skipped unless listed here. */
 const INCLUDE_FORKS = new Set([].map((s) => s.toLowerCase()));
 /**
